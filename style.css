@@ -1,0 +1,369 @@
+
+/* 1. Colour variables */
+
+:root {
+    --background: #141716;
+    --surface: #1e2421;
+    --accent: #91c5a6;
+    --text: #edf2ef;
+    --muted: #9ca8a0;
+    --border: #343e37;
+}
+
+/* 2. Global settings */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 32px 20px;
+}
+
+/* 3. Application header */
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 36px;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+main {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* 4. Opening screen */
+
+#start-screen h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+#start-screen > p {
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.start-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 5. General button styling */
+
+button {
+    font-family: inherit;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s,
+                border-color 0.2s;
+}
+
+button:hover {
+    background-color: #29352e;
+    border-color: var(--accent);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* 6. Starting option buttons */
+
+.start-options button {
+    position: relative;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 18px 36px 18px 18px;
+}
+
+.start-options button span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.start-options button::after {
+    content: "›";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 24px;
+}
+
+/* 7. Timer screen */
+
+#timer-screen {
+    text-align: center;
+}
+
+#session-type {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 28px;
+}
+
+.timer-container {
+    width: 260px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#timer {
+    font-size: clamp(42px, 10vw, 58px);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+#session-message {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* 8. Timer controls */
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.timer-controls button {
+    min-width: 110px;
+    font-size: 14px;
+}
+
+#break-btn,
+#continue-btn {
+    background-color: var(--accent);
+    color: var(--background);
+}
+
+/* 9. Session progress */
+
+#session-progress {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.session-dot {
+    font-size: 22px;
+    color: var(--muted);
+}
+
+.session-dot.completed {
+    color: var(--accent);
+}
+
+/* 10. Dashboard */
+
+#dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+}
+
+#dashboard h3 {
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+#dashboard p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* 11. Mobile responsive design */
+
+@media (max-width: 480px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    header {
+        margin-bottom: 28px;
+    }
+
+    .timer-container {
+        width: 230px;
+    }
+
+    #start-screen h2 {
+        font-size: 22px;
+    }
+}
+
+
+.timer-container.overtime {
+    border-color: #d5aa62;
+}
+
+.timer-container.overtime #timer {
+    color: #d5aa62;
+}
+
+.timer-container.paused {
+    border-color: #9ca8a0;
+}
+
+#reset-btn {
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#reset-btn.holding {
+    border-color: #dc6464;
+    color: #dc6464;
+}
+
+#reset-btn.holding::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #dc6464;
+    pointer-events: none;
+    animation: resetProgress 2s linear forwards;
+}
+
+@keyframes resetProgress {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+/* STEP 9.1: SESSION RECOVERY */
+
+#recovery-screen {
+    text-align: center;
+}
+
+#recovery-screen > h2 {
+    margin-bottom: 20px;
+}
+
+.recovery-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+}
+
+#recovery-session-type {
+    color: var(--accent);
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+#recovery-time {
+    font-size: 42px;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+#recovery-message {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.recovery-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recovery-controls button {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 10px;
+}
+
+#resume-session-btn {
+    background: var(--accent);
+    color: var(--background);
+    font-weight: bold;
+}
+/* Step 9: statistics, window protection and accessibility */
+.daily-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.daily-summary > div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
+.daily-summary h3 { color: var(--accent); font-size: 24px; overflow-wrap: anywhere; }
+.daily-summary p, #weekly-total { color: var(--muted); font-size: 13px; margin-top: 6px; }
+#history-panel { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 24px; }
+summary { cursor: pointer; min-height: 36px; display: list-item; padding: 8px 0; }
+.history-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) 85px; align-items: center; gap: 8px; margin: 12px 0; font-size: 12px; }
+.history-track { background: var(--border); border-radius: 4px; height: 8px; }
+.history-bar { background: var(--accent); border-radius: 4px; height: 8px; }
+.history-value { text-align: right; overflow-wrap: anywhere; }
+#lock-screen { text-align: center; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+#lock-message { margin: 16px 0; color: var(--muted); line-height: 1.5; }
+#storage-warning { color: #d5aa62; margin-bottom: 16px; line-height: 1.5; }
+button { min-height: 44px; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#confirm-overtime-btn { background: var(--accent); color: var(--background); }
+#accessible-reset-btn { flex-basis: 100%; background: transparent; border: 0; color: var(--muted); text-decoration: underline; }
+dialog { color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin: auto; width: min(90%, 400px); }
+dialog p { margin: 16px 0; line-height: 1.5; }
+dialog form { display: flex; flex-wrap: wrap; gap: 10px; }
+dialog::backdrop { background: rgba(0,0,0,.7); }
+#timer { font-size: clamp(30px, 9vw, 58px); overflow-wrap: anywhere; }
+@media (max-width: 360px) { .daily-summary > div { padding: 10px; } .daily-summary h3 { font-size: 20px; } .history-row { grid-template-columns: 74px minmax(0,1fr) 70px; } .timer-controls button { min-width: 95px; padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } #reset-btn.holding::after { animation: none; width: 100%; } }
