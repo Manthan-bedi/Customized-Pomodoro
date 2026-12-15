@@ -39,43 +39,43 @@ const discardSessionBtn =
 const modes = {
     "quick-start": {
         name: "Quick Start",
-        duration: 3,
+        duration: 120,
         message: "Just begin. You only need two minutes."
     },
 
     "direct-focus": {
         name: "Focus Session",
-        duration: 10,
+        duration: 1500,
         message: "One thing at a time."
     },
 
     "mental-reset": {
         name: "Mental Reset",
-        duration: 3,
+        duration: 120,
         message: "Clear your mind before beginning."
     },
 
     "distraction-reset": {
         name: "Preparation",
-        duration: 3,
+        duration: 60,
         message: "Remove distractions and prepare yourself."
     },
 
     "recovery-break": {
         name: "Recovery Break",
-        duration: 5,
+        duration: 300,
         message: "Give yourself some time to recover."
     },
 
     "short-break": {
         name: "Short Break",
-        duration: 5,
+        duration: 300,
         message: "Relax. You have earned this break."
     },
 
     "long-break": {
         name: "Long Break",
-        duration: 8,
+        duration: 900,
         message: "Take some time to recharge."
     }
 };
@@ -100,7 +100,7 @@ let isFinished = false;
 let completedSessions = 0;
 
 const sessionsPerCycle = 4;
-const pauseReminderDelay = 5000;
+const pauseReminderDelay = 120000;
 const resetHoldDuration = 2000;
 
 let overtimeSeconds = 0;
@@ -122,7 +122,7 @@ let ownsWindow = false;
 let lockPending = false;
 let releaseWindow = null;
 let dashboardInterval = null;
-const overtimeLimit = 10000;
+const overtimeLimit = 30 * 60 * 1000;
 let overtimeDeadline = 0;
 let overtimeBlocked = false;
 const lockScreen = document.getElementById("lock-screen");
