@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "customized-pomodoro-v5";
+const CACHE_NAME = "customized-pomodoro-v6";
 
 const APP_FILES = [
     "./",
