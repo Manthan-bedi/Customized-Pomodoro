@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro Timer ; New gen</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#141716">
+
+<link rel="icon" 
+        type="image/png" 
+        href="icons/icon-192.png">
+
+<link rel="apple-touch-icon" 
+        href="icons/icon-192.png">
+
+<meta name="mobile-web-app-capable" 
+        content="yes">
+</head>
+<body>
+     <header>
+        <h1>Focus.</h1>
+        <p>One thing at a time.</p>
+    </header>
+
+    <main>
+        <p id="storage-warning" role="alert" hidden>Saving is unavailable. Your progress may not survive closing the app.</p>
+        <section id="lock-screen" aria-labelledby="lock-title">
+            <h2 id="lock-title" tabindex="-1">Opening Focus…</h2>
+            <p id="lock-message" role="status">Checking for another open window.</p>
+            <button id="retry-lock-btn" hidden>Try again</button>
+        </section>
+        <section id="recovery-screen" hidden>
+
+    <h2 tabindex="-1">Unfinished session</h2>
+
+    <div class="recovery-card">
+
+        <p id="recovery-session-type">
+            Focus Session
+        </p>
+
+        <h2 id="recovery-time">25:00</h2>
+
+        <p id="recovery-message">
+            Your previous session was saved.
+            Would you like to continue?
+        </p>
+
+        <div class="recovery-controls">
+
+            <button id="resume-session-btn">
+                Resume session
+            </button>
+
+            <button id="discard-session-btn">
+                Start fresh
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+        <!-- Opening screen -->
+        <section id="start-screen" hidden>
+
+            <section class="daily-summary" aria-label="Today's statistics">
+                <div><h3 id="home-focus-time">0s</h3><p>Today's focus</p></div>
+                <div><h3 id="home-completed-sessions">0</h3><p>Sessions completed</p></div>
+            </section>
+            <details id="history-panel">
+                <summary>Last 7 days</summary>
+                <p id="weekly-total"></p>
+                <div id="weekly-history"></div>
+            </details>
+            <h2 tabindex="-1">How are you feeling?</h2>
+            <p>Choose how you want to begin.</p>
+
+            <div class="start-options">
+
+                <button id="quick-start">
+                    I know what to do, but I can't start.
+                    <span>2-minute quick start</span>
+                </button>
+
+                <button id="direct-focus">
+                    I'm ready to focus.
+                    <span>25-minute focus session</span>
+                </button>
+
+                <button id="mental-reset">
+                    My mind feels overloaded.
+                    <span>2-minute mental reset</span>
+                </button>
+
+                <button id="distraction-reset">
+                    I'm distracted.
+                    <span>1-minute preparation</span>
+                </button>
+
+                <button id="recovery-break">
+                    I need a break.
+                    <span>5-minute recovery</span>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Timer screen -->
+        <section id="timer-screen" hidden>
+
+            <h2 id="session-type" tabindex="-1">Focus Session</h2>
+
+            <div class="timer-container">
+                <h2 id="timer" role="timer" aria-live="off">25:00</h2>
+            </div>
+
+            <p id="session-message" role="status">One thing at a time.</p>
+
+            <!-- Timer controls -->
+            <div class="timer-controls">
+
+                <button id="pause-btn">Pause</button>
+                <button id="reset-btn">Reset</button>
+                <button id="break-btn" hidden>Take a break</button>
+                <button id="continue-btn" hidden>Continue focus</button>
+                <button id="confirm-overtime-btn" hidden>Still focusing</button>
+                <button id="accessible-reset-btn">Reset options</button>
+
+            </div>
+
+            <dialog id="reset-dialog" aria-labelledby="reset-dialog-title">
+                <h2 id="reset-dialog-title">Reset this session?</h2>
+                <p>Your recorded focus statistics will be kept.</p>
+                <form method="dialog"><button value="cancel" autofocus>Cancel</button><button value="reset">Reset session</button></form>
+            </dialog>
+            <!-- Session progress -->
+            <div id="session-progress" role="img" aria-label="0 of 4 focus sessions completed">
+                <span class="session-dot" aria-hidden="true">○</span>
+                <span class="session-dot" aria-hidden="true">○</span>
+                <span class="session-dot" aria-hidden="true">○</span>
+                <span class="session-dot" aria-hidden="true">○</span>
+            </div>
+
+            <!-- Basic dashboard -->
+            <section id="dashboard">
+
+                <div>
+                    <h3 id="focus-time">0h 0m</h3>
+                    <p>Today's focus</p>
+                </div>
+
+                <div>
+                    <h3 id="completed-sessions">0</h3>
+                    <p>Sessions completed</p>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+    <script src= "app.js"></script>
+</body>
+</html>
